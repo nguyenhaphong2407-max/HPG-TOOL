@@ -1,0 +1,28 @@
+
+name: HAPHONG IPA Builder
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build IPA
+        run: |
+          python ipa.py --mode app --output output/HAPHONG_Menu.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HAPHONG-IPA
+          path: output/HAPHONG_Menu.ipa
